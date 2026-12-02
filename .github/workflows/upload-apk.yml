@@ -1,0 +1,26 @@
+name: Upload APK
+
+on:
+  push:
+    branches:
+      - arena/3fbb0c25-my-swap
+    paths:
+      - MySWAP.apk
+      - .github/workflows/upload-apk.yml
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Upload APK to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          files: MySWAP.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
