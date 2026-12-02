@@ -17,10 +17,23 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Upload APK to release
+      - name: Build Magisk module packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zip
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Upload release assets
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.0
-          files: MySWAP.apk
+          files: |
+            MySWAP.apk
+            lin_os_swap_mod.zip
+            swapfile_mod.zip
+            release/*.zip
+            release/*.json
+            CHANGELOG.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
